@@ -22,7 +22,7 @@ Full description of every table and column: [docs/data_dictionary.md](docs/data_
 - **data/**: dataset files, not included in the repo ([download from Kaggle](https://www.kaggle.com/datasets/psparks/instacart-market-basket-analysis))
 - **docs/**: [data_dictionary.md](docs/data_dictionary.md), full description of all tables and columns
 - **notebooks/**:
-  - [00_load_and_convert.ipynb](notebooks/00_load_and_convert.ipynb): loads the CSVs and converts them to Parquet
+    - [00_load_and_save.ipynb](notebooks/00_load_and_save.ipynb): loads the CSVs and converts them to Parquet
 - **reports/figures/**: charts
 - **src/**: reusable code
 - [requirements.txt](requirements.txt): Python packages needed
