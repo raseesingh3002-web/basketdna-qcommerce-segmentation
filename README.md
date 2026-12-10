@@ -35,5 +35,5 @@ Full description of every table and column: [docs/data_dictionary.md](docs/data_
    .venv\Scripts\activate
    pip install -r requirements.txt
    ```
-2.2. Download the 6 CSV files from [Kaggle](https://www.kaggle.com/datasets/psparks/instacart-market-basket-analysis) into **data/raw/**.
+2. Download the 6 CSV files from [Kaggle](https://www.kaggle.com/datasets/psparks/instacart-market-basket-analysis) into **data/raw/**.
 3. Run **notebooks/00_load_and_convert.ipynb** to convert them to Parquet.
