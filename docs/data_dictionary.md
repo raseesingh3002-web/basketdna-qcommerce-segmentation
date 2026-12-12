@@ -209,3 +209,35 @@ For every customer, all orders except the last one are marked **prior**. The las
 - **prior** orders are the main data. Everything we learn about customers comes from them.
 - **train** orders are kept aside and never used to describe customers. Later, we use them to check whether our customer groups can predict what people buy next.
 - **test** orders don't have any items, so they're left out of anything to do with what people bought. The customers behind them still stay in the project, because their earlier orders are available.
+
+## Known data issues
+
+These are things to keep in mind when reading or using the data. None of them are errors you can fix, but each one changes how some numbers should be read.
+
+**Gaps between orders stop at 30 days**
+- **days_since_prior_order** never goes above 30. Any gap longer than 30 days was recorded as 30.
+- You can see it in the counts: 19,191 orders have a gap of 29 days, but 369,323 have a gap of 30. About 11.5% of all gaps sit at 30.
+- So 30 means "30 days or more". A customer who comes back after one month looks the same as one who comes back after six.
+- **How this project handles it:** we use the median gap as well as the average, since the average comes out lower than the truth.
+
+**Orders per customer stop at 100**
+- Every customer has between 4 and 100 orders. There are no customers with 1, 2 or 3 orders.
+- The number of customers falls steadily as order counts rise, then jumps at exactly 100. This suggests that customers with more than 100 orders only have their latest 100 included.
+- So 100 means "100 or more".
+
+**Day numbers have no names**
+- **order_dow** runs from **0** to **6**, but the data doesn't say which number is which day.
+- Days **0** and **1** are clearly the busiest. They are probably the weekend, but they could be Saturday and Sunday or Sunday and Monday.
+- **How this project handles it:** when we need a weekend, we use days **0** and **1**, and treat the day names as unknown.
+
+**First orders have no gap**
+- **days_since_prior_order** is empty for every customer's first order, because there's no earlier order to count from.
+- **How this project handles it:** these blanks are left out of any average and never filled with 0, since 0 would mean "ordered again the same day".
+
+**Some products have no real category**
+- A few products sit in an aisle or department called **missing** or **other**.
+- Together they are only 0.3% of all items bought, so they are kept in and don't affect the results.
+
+**Test orders have no items**
+- The 75,000 **test** orders have a day and time, but Kaggle kept their items hidden.
+- **How this project handles it:** they are included when looking at order timing, and left out of anything about what people bought.

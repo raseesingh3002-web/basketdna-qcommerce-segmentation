@@ -23,6 +23,7 @@ Full description of every table and column: [docs/data_dictionary.md](docs/data_
 - **docs/**: [data_dictionary.md](docs/data_dictionary.md), full description of all tables and columns
 - **notebooks/**:
     - [00_load_and_save.ipynb](notebooks/00_load_and_save.ipynb): loads the CSVs and converts them to Parquet
+    - [01_eda.ipynb](notebooks/01_eda.ipynb): explores how often and when customers order, basket sizes, top departments and aisles, and reorder rates
 - **reports/figures/**: charts
 - **src/**: reusable code
 - [requirements.txt](requirements.txt): Python packages needed
@@ -37,3 +38,4 @@ Full description of every table and column: [docs/data_dictionary.md](docs/data_
    ```
 2. Download the 6 CSV files from [Kaggle](https://www.kaggle.com/datasets/psparks/instacart-market-basket-analysis) into **data/raw/**.
 3. Run **notebooks/00_load_and_save.ipynb** to convert them to Parquet.
+4. Open **notebooks/01_eda.ipynb** to explore the data.
